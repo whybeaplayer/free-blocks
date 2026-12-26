@@ -1,0 +1,39 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "workshop-look",
+  "title": "The workshop look",
+  "description": "Optional. The teal and orange of the demo and the Besley heading font, for Free Blocks only.",
+  "dependencies": [
+    "@fontsource/besley"
+  ],
+  "cssVars": {
+    "light": {
+      "fb-font-display": "\"Besley\", Georgia, serif",
+      "fb-radius": "0rem",
+      "fb-bg": "#fcfdfc",
+      "fb-tint": "#edf3f2",
+      "fb-fg": "#12282c",
+      "fb-muted": "#4b6064",
+      "fb-line": "#c2cfce",
+      "fb-brand": "#0a5a63",
+      "fb-brand-fg": "#ffffff",
+      "fb-accent": "#ff9d5c",
+      "fb-accent-fg": "#12282c",
+      "fb-ring": "#0a5a63"
+    },
+    "dark": {
+      "fb-bg": "#0c181b",
+      "fb-tint": "#14262a",
+      "fb-fg": "#eef4f3",
+      "fb-muted": "#a5b8ba",
+      "fb-line": "#2f474c",
+      "fb-brand": "#7fd0d8",
+      "fb-brand-fg": "#0c181b",
+      "fb-ring": "#ff9d5c"
+    }
+  },
+  "css": {
+    "@import \"@fontsource/besley/700.css\"": {}
+  },
+  "type": "registry:item"
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "footer",
+  "title": "Footer",
+  "description": "Name, links and a legal line.",
+  "files": [
+    {
+      "path": "blocks/footer.tsx",
+      "content": "import { Container, cx, focusRing, type Link } from \"./ui\";\n\n// Free Blocks. Copyright (c) 2026 Yogesh Biyani. MIT licence.\n\nexport type FooterColumn = { title: string; links: Link[] };\nexport type FooterProps = { brand?: string; tagline?: string; columns?: FooterColumn[]; legal?: string };\n\nexport function Footer({\n  brand = \"Wonky Wheel Workshop\",\n  tagline = \"Bicycle repairs, 8 Sample Street.\",\n  columns = [\n    { title: \"Workshop\", links: [{ label: \"What we fix\", href: \"#features\" }, { label: \"Prices\", href: \"#pricing\" }] },\n    { title: \"Help\", links: [{ label: \"Questions\", href: \"#faq\" }, { label: \"Privacy\", href: \"#\" }] },\n  ],\n  legal = \"© Wonky Wheel Workshop. A made-up shop, for show.\",\n}: FooterProps) {\n  return (\n    <footer className=\"bg-fb-bg py-12 text-fb-fg\">\n      <Container>\n        <div className=\"grid gap-10 sm:grid-cols-[2fr_1fr_1fr]\">\n          <div>\n            <p className=\"font-fb-display text-2xl font-bold\">{brand}</p>\n            <p className=\"mt-2 text-fb-muted\">{tagline}</p>\n          </div>\n          {columns.map((c) => (\n            <nav key={c.title} aria-label={c.title}>\n              <h2 className=\"font-semibold\">{c.title}</h2>\n              <ul className=\"mt-1\">\n                {c.links.map((l) => (\n                  <li key={l.label}>\n                    <a href={l.href} className={cx(\"inline-flex min-h-11 items-center text-fb-muted underline-offset-4 hover:text-fb-fg hover:underline\", focusRing)}>\n                      {l.label}\n                    </a>\n                  </li>\n                ))}\n              </ul>\n            </nav>\n          ))}\n        </div>\n        <p className=\"mt-10 border-t border-fb-line pt-5 text-sm text-fb-muted\">{legal}</p>\n      </Container>\n    </footer>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "@components/free-blocks/footer.tsx"
+    },
+    {
+      "path": "blocks/ui.tsx",
+      "content": "import type { ReactNode } from \"react\";\n\n// Free Blocks. Copyright (c) 2026 Yogesh Biyani. MIT licence.\n\n/** Joins class names, dropping falsy values. */\nexport function cx(...parts: Array<string | false | null | undefined>): string {\n  return parts.filter(Boolean).join(\" \");\n}\n\nexport type Link = { label: string; href: string };\n\nexport const focusRing = \"focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-fb-ring\";\n\nexport function Container({ children, className }: { children: ReactNode; className?: string }) {\n  return <div className={cx(\"mx-auto w-full max-w-6xl px-5 sm:px-8\", className)}>{children}</div>;\n}\n\nexport function ButtonLink({ href, children, look = \"brand\", className }: { href: string; children: ReactNode; look?: \"brand\" | \"outline\" | \"accent\" | \"dark\"; className?: string }) {\n  return (\n    <a\n      href={href}\n      className={cx(\n        \"inline-flex min-h-12 rounded-fb items-center justify-center px-6 py-2.5 text-center font-semibold transition-colors motion-reduce:transition-none\",\n        look === \"brand\" && \"bg-fb-brand text-fb-brand-fg hover:bg-[color-mix(in_oklab,var(--color-fb-brand),var(--color-fb-fg)_20%)]\",\n        look === \"accent\" && \"bg-fb-accent text-fb-accent-fg hover:bg-[color-mix(in_oklab,var(--color-fb-accent),white_25%)]\",\n        look === \"dark\" && \"bg-fb-accent-fg text-fb-accent hover:bg-[color-mix(in_oklab,var(--color-fb-accent-fg),var(--color-fb-accent)_15%)]\",\n        look === \"outline\" && \"border-2 border-current hover:bg-[color-mix(in_oklab,currentColor,transparent_90%)]\",\n        focusRing,\n        className,\n      )}\n    >\n      {children}\n    </a>\n  );\n}\n\nexport function Heading({ id, title, lead }: { id: string; title: string; lead?: string }) {\n  return (\n    <div className=\"max-w-xl\">\n      <h2 id={id} className=\"font-fb-display text-3xl leading-[1.12] font-bold text-balance text-fb-fg sm:text-[2.6rem]\">\n        {title}\n      </h2>\n      {lead ? <p className=\"mt-4 text-lg text-pretty text-fb-muted\">{lead}</p> : null}\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "@components/free-blocks/ui.tsx"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "color-fb-bg": "var(--fb-bg, var(--background))",
+      "color-fb-tint": "var(--fb-tint, color-mix(in oklab, var(--muted) 50%, var(--background)))",
+      "color-fb-fg": "var(--fb-fg, var(--foreground))",
+      "color-fb-muted": "var(--fb-muted, var(--muted-foreground))",
+      "color-fb-line": "var(--fb-line, var(--border))",
+      "color-fb-brand": "var(--fb-brand, var(--primary))",
+      "color-fb-brand-fg": "var(--fb-brand-fg, var(--primary-foreground))",
+      "color-fb-accent": "var(--fb-accent, var(--secondary))",
+      "color-fb-accent-fg": "var(--fb-accent-fg, var(--secondary-foreground))",
+      "color-fb-ring": "var(--fb-ring, var(--foreground))",
+      "font-fb-display": "var(--fb-font-display, var(--font-heading, var(--font-sans, inherit)))",
+      "radius-fb": "var(--fb-radius, calc(var(--radius, 0rem) * 0.8))"
+    }
+  },
+  "docs": "The words in it are samples. Pass your own as props before you publish.",
+  "categories": [
+    "footer",
+    "marketing"
+  ],
+  "type": "registry:block"
+}

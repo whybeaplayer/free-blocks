@@ -1,0 +1,42 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hero",
+  "title": "Hero",
+  "description": "Headline, two buttons, and your photo or a drawing.",
+  "files": [
+    {
+      "path": "blocks/hero.tsx",
+      "content": "import { ButtonLink, type Link } from \"./ui\";\n\n// Free Blocks. Copyright (c) 2026 Yogesh Biyani. MIT licence.\n\nexport type HeroProps = {\n  title?: string;\n  lead?: string;\n  primary?: Link;\n  secondary?: Link;\n  /** Your photo. Without it, a drawing is shown. */\n  image?: { src: string; alt: string; width: number; height: number };\n};\n\nexport function Hero({\n  title = \"Your bicycle, back by Friday.\",\n  lead = \"Drop it off before work. We find what squeaks, tell you the price, and fix it only when you say yes.\",\n  primary = { label: \"Book a repair\", href: \"#pricing\" },\n  secondary = { label: \"What we fix\", href: \"#features\" },\n  image,\n}: HeroProps) {\n  return (\n    <section aria-labelledby=\"hero-title\" className=\"overflow-hidden bg-fb-bg\">\n      <div className=\"mx-auto grid max-w-[96rem] lg:grid-cols-[1fr_1.05fr]\">\n        <div className=\"px-5 py-12 sm:px-8 sm:py-20 lg:py-28 lg:pl-[max(2rem,calc((100vw-72rem)/2+2rem))]\">\n          <h1 id=\"hero-title\" className=\"font-fb-display text-[2.7rem] leading-[1.04] font-bold text-balance text-fb-fg sm:text-6xl\">\n            {title}\n          </h1>\n          <p className=\"mt-6 max-w-md text-lg text-pretty text-fb-muted sm:text-xl\">{lead}</p>\n          <div className=\"mt-9 flex flex-wrap gap-3\">\n            <ButtonLink href={primary.href}>{primary.label}</ButtonLink>\n            <ButtonLink href={secondary.href} look=\"outline\" className=\"text-fb-fg\">\n              {secondary.label}\n            </ButtonLink>\n          </div>\n        </div>\n        <div className=\"min-h-72 bg-fb-accent sm:min-h-96\">\n          {image ? <img src={image.src} alt={image.alt} width={image.width} height={image.height} className=\"h-full w-full object-cover\" /> : <Bicycle />}\n        </div>\n      </div>\n    </section>\n  );\n}\n\n/** A bicycle on the repair stand, front wheel off. */\nfunction Bicycle() {\n  const spokes = Array.from({ length: 12 }, (_, i) => {\n    const a = (i * Math.PI) / 12;\n    const [x, y] = [Math.round(Math.cos(a) * 1040) / 10, Math.round(Math.sin(a) * 1040) / 10];\n    return `M${-x} ${-y}L${x} ${y}`;\n  }).join(\"\");\n  const wheel = (x: number, y: number) => (\n    <g transform={`translate(${x} ${y})`}>\n      <circle r=\"120\" fill=\"none\" className=\"stroke-fb-accent-fg\" strokeWidth=\"15\" />\n      <circle r=\"106\" fill=\"none\" className=\"stroke-fb-brand-fg\" strokeWidth=\"5\" />\n      <path d={spokes} className=\"stroke-fb-accent-fg\" strokeWidth=\"1.6\" />\n      <circle r=\"11\" className=\"fill-fb-accent-fg\" />\n    </g>\n  );\n  return (\n    <svg viewBox=\"0 0 800 620\" preserveAspectRatio=\"xMidYMid slice\" className=\"block h-full w-full\" aria-hidden=\"true\">\n      <path d=\"M0 540h800v80H0z\" className=\"fill-fb-brand\" />\n      <path d=\"M330 545V120\" className=\"stroke-fb-accent-fg\" strokeWidth=\"16\" />\n      <path d=\"M250 548h160\" className=\"stroke-fb-accent-fg\" strokeWidth=\"18\" strokeLinecap=\"round\" />\n      {wheel(200, 360)}\n      <g transform=\"rotate(9 690 420)\">{wheel(690, 420)}</g>\n      <g fill=\"none\" className=\"stroke-fb-brand\" strokeWidth=\"17\" strokeLinejoin=\"round\" strokeLinecap=\"round\">\n        <path d=\"M200 360L318 190 372 372zM318 190L520 178M372 372L526 206\" />\n        <path d=\"M514 146l16 74\" />\n      </g>\n      <path d=\"M530 220q10 60 46 118\" fill=\"none\" className=\"stroke-fb-accent-fg\" strokeWidth=\"13\" strokeLinecap=\"round\" />\n      <path d=\"M318 190l-14-46\" className=\"stroke-fb-accent-fg\" strokeWidth=\"11\" />\n      <path d=\"M252 136q46-16 98-4 8 16-22 16h-50q-22 0-26-12z\" className=\"fill-fb-accent-fg\" />\n      <path d=\"M512 142l-6-34q34-16 66 0 22 14 8 40\" fill=\"none\" className=\"stroke-fb-accent-fg\" strokeWidth=\"11\" strokeLinecap=\"round\" />\n      <path d=\"M372 334H200M372 410L204 374\" className=\"stroke-fb-accent-fg\" strokeWidth=\"4\" strokeDasharray=\"7 4\" />\n      <circle cx=\"372\" cy=\"372\" r=\"38\" className=\"fill-fb-brand-fg stroke-fb-accent-fg\" strokeWidth=\"7\" />\n      <circle cx=\"372\" cy=\"372\" r=\"8\" className=\"fill-fb-accent-fg\" />\n      <path d=\"M372 372l44 76M372 372l-44-76\" className=\"stroke-fb-accent-fg\" strokeWidth=\"9\" strokeLinecap=\"round\" />\n      <path d=\"M400 450h34M310 294h34\" className=\"stroke-fb-accent-fg\" strokeWidth=\"11\" strokeLinecap=\"round\" />\n      <path d=\"M300 176h52v30h-52z\" className=\"fill-fb-accent-fg\" />\n      <g transform=\"translate(520 512) rotate(-7)\">\n        <path d=\"M-70 -9H54\" className=\"stroke-fb-accent-fg\" strokeWidth=\"15\" strokeLinecap=\"round\" />\n        <path d=\"M50 -28a22 22 0 1 0 0 38l-14-19z\" className=\"fill-fb-accent-fg\" />\n      </g>\n    </svg>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "@components/free-blocks/hero.tsx"
+    },
+    {
+      "path": "blocks/ui.tsx",
+      "content": "import type { ReactNode } from \"react\";\n\n// Free Blocks. Copyright (c) 2026 Yogesh Biyani. MIT licence.\n\n/** Joins class names, dropping falsy values. */\nexport function cx(...parts: Array<string | false | null | undefined>): string {\n  return parts.filter(Boolean).join(\" \");\n}\n\nexport type Link = { label: string; href: string };\n\nexport const focusRing = \"focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-fb-ring\";\n\nexport function Container({ children, className }: { children: ReactNode; className?: string }) {\n  return <div className={cx(\"mx-auto w-full max-w-6xl px-5 sm:px-8\", className)}>{children}</div>;\n}\n\nexport function ButtonLink({ href, children, look = \"brand\", className }: { href: string; children: ReactNode; look?: \"brand\" | \"outline\" | \"accent\" | \"dark\"; className?: string }) {\n  return (\n    <a\n      href={href}\n      className={cx(\n        \"inline-flex min-h-12 rounded-fb items-center justify-center px-6 py-2.5 text-center font-semibold transition-colors motion-reduce:transition-none\",\n        look === \"brand\" && \"bg-fb-brand text-fb-brand-fg hover:bg-[color-mix(in_oklab,var(--color-fb-brand),var(--color-fb-fg)_20%)]\",\n        look === \"accent\" && \"bg-fb-accent text-fb-accent-fg hover:bg-[color-mix(in_oklab,var(--color-fb-accent),white_25%)]\",\n        look === \"dark\" && \"bg-fb-accent-fg text-fb-accent hover:bg-[color-mix(in_oklab,var(--color-fb-accent-fg),var(--color-fb-accent)_15%)]\",\n        look === \"outline\" && \"border-2 border-current hover:bg-[color-mix(in_oklab,currentColor,transparent_90%)]\",\n        focusRing,\n        className,\n      )}\n    >\n      {children}\n    </a>\n  );\n}\n\nexport function Heading({ id, title, lead }: { id: string; title: string; lead?: string }) {\n  return (\n    <div className=\"max-w-xl\">\n      <h2 id={id} className=\"font-fb-display text-3xl leading-[1.12] font-bold text-balance text-fb-fg sm:text-[2.6rem]\">\n        {title}\n      </h2>\n      {lead ? <p className=\"mt-4 text-lg text-pretty text-fb-muted\">{lead}</p> : null}\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "@components/free-blocks/ui.tsx"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "color-fb-bg": "var(--fb-bg, var(--background))",
+      "color-fb-tint": "var(--fb-tint, color-mix(in oklab, var(--muted) 50%, var(--background)))",
+      "color-fb-fg": "var(--fb-fg, var(--foreground))",
+      "color-fb-muted": "var(--fb-muted, var(--muted-foreground))",
+      "color-fb-line": "var(--fb-line, var(--border))",
+      "color-fb-brand": "var(--fb-brand, var(--primary))",
+      "color-fb-brand-fg": "var(--fb-brand-fg, var(--primary-foreground))",
+      "color-fb-accent": "var(--fb-accent, var(--secondary))",
+      "color-fb-accent-fg": "var(--fb-accent-fg, var(--secondary-foreground))",
+      "color-fb-ring": "var(--fb-ring, var(--foreground))",
+      "font-fb-display": "var(--fb-font-display, var(--font-heading, var(--font-sans, inherit)))",
+      "radius-fb": "var(--fb-radius, calc(var(--radius, 0rem) * 0.8))"
+    }
+  },
+  "docs": "The words in it are samples. Pass your own as props before you publish.",
+  "categories": [
+    "hero",
+    "marketing"
+  ],
+  "type": "registry:block"
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stats",
+  "title": "Stats",
+  "description": "Four numbers on a band of colour.",
+  "files": [
+    {
+      "path": "blocks/stats.tsx",
+      "content": "import { Container } from \"./ui\";\n\n// Free Blocks. Copyright (c) 2026 Yogesh Biyani. MIT licence.\n\nexport type Stat = { value: string; label: string };\nexport type StatsProps = { title?: string; stats?: Stat[] };\n\nexport function Stats({\n  title = \"The workshop in numbers\",\n  stats = [\n    { value: \"2\", label: \"days for a normal repair\" },\n    { value: \"31\", label: \"bicycles on the wall today\" },\n    { value: \"4\", label: \"mechanics with black fingers\" },\n    { value: \"1\", label: \"shop dog, asleep\" },\n  ],\n}: StatsProps) {\n  return (\n    <section aria-labelledby=\"stats-title\" className=\"bg-fb-brand py-14 text-fb-brand-fg\">\n      <Container>\n        <h2 id=\"stats-title\" className=\"sr-only\">\n          {title}\n        </h2>\n        <dl className=\"grid grid-cols-2 gap-x-8 gap-y-10 lg:grid-cols-4\">\n          {stats.map((s) => (\n            <div key={s.label} className=\"flex flex-col-reverse\">\n              <dt className=\"mt-1\">{s.label}</dt>\n              <dd className=\"font-fb-display text-6xl leading-none font-bold\">{s.value}</dd>\n            </div>\n          ))}\n        </dl>\n      </Container>\n    </section>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "@components/free-blocks/stats.tsx"
+    },
+    {
+      "path": "blocks/ui.tsx",
+      "content": "import type { ReactNode } from \"react\";\n\n// Free Blocks. Copyright (c) 2026 Yogesh Biyani. MIT licence.\n\n/** Joins class names, dropping falsy values. */\nexport function cx(...parts: Array<string | false | null | undefined>): string {\n  return parts.filter(Boolean).join(\" \");\n}\n\nexport type Link = { label: string; href: string };\n\nexport const focusRing = \"focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-fb-ring\";\n\nexport function Container({ children, className }: { children: ReactNode; className?: string }) {\n  return <div className={cx(\"mx-auto w-full max-w-6xl px-5 sm:px-8\", className)}>{children}</div>;\n}\n\nexport function ButtonLink({ href, children, look = \"brand\", className }: { href: string; children: ReactNode; look?: \"brand\" | \"outline\" | \"accent\" | \"dark\"; className?: string }) {\n  return (\n    <a\n      href={href}\n      className={cx(\n        \"inline-flex min-h-12 rounded-fb items-center justify-center px-6 py-2.5 text-center font-semibold transition-colors motion-reduce:transition-none\",\n        look === \"brand\" && \"bg-fb-brand text-fb-brand-fg hover:bg-[color-mix(in_oklab,var(--color-fb-brand),var(--color-fb-fg)_20%)]\",\n        look === \"accent\" && \"bg-fb-accent text-fb-accent-fg hover:bg-[color-mix(in_oklab,var(--color-fb-accent),white_25%)]\",\n        look === \"dark\" && \"bg-fb-accent-fg text-fb-accent hover:bg-[color-mix(in_oklab,var(--color-fb-accent-fg),var(--color-fb-accent)_15%)]\",\n        look === \"outline\" && \"border-2 border-current hover:bg-[color-mix(in_oklab,currentColor,transparent_90%)]\",\n        focusRing,\n        className,\n      )}\n    >\n      {children}\n    </a>\n  );\n}\n\nexport function Heading({ id, title, lead }: { id: string; title: string; lead?: string }) {\n  return (\n    <div className=\"max-w-xl\">\n      <h2 id={id} className=\"font-fb-display text-3xl leading-[1.12] font-bold text-balance text-fb-fg sm:text-[2.6rem]\">\n        {title}\n      </h2>\n      {lead ? <p className=\"mt-4 text-lg text-pretty text-fb-muted\">{lead}</p> : null}\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "@components/free-blocks/ui.tsx"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "color-fb-bg": "var(--fb-bg, var(--background))",
+      "color-fb-tint": "var(--fb-tint, color-mix(in oklab, var(--muted) 50%, var(--background)))",
+      "color-fb-fg": "var(--fb-fg, var(--foreground))",
+      "color-fb-muted": "var(--fb-muted, var(--muted-foreground))",
+      "color-fb-line": "var(--fb-line, var(--border))",
+      "color-fb-brand": "var(--fb-brand, var(--primary))",
+      "color-fb-brand-fg": "var(--fb-brand-fg, var(--primary-foreground))",
+      "color-fb-accent": "var(--fb-accent, var(--secondary))",
+      "color-fb-accent-fg": "var(--fb-accent-fg, var(--secondary-foreground))",
+      "color-fb-ring": "var(--fb-ring, var(--foreground))",
+      "font-fb-display": "var(--fb-font-display, var(--font-heading, var(--font-sans, inherit)))",
+      "radius-fb": "var(--fb-radius, calc(var(--radius, 0rem) * 0.8))"
+    }
+  },
+  "docs": "The words in it are samples. Pass your own as props before you publish.",
+  "categories": [
+    "stats",
+    "marketing"
+  ],
+  "type": "registry:block"
+}

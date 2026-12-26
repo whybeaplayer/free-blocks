@@ -1,0 +1,430 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "free-blocks",
+  "homepage": "https://sports-academy-kit.whybeaplayer.workers.dev/free/",
+  "items": [
+    {
+      "name": "hero",
+      "type": "registry:block",
+      "title": "Hero",
+      "description": "Headline, two buttons, and your photo or a drawing.",
+      "files": [
+        {
+          "path": "blocks/hero.tsx",
+          "type": "registry:component",
+          "target": "@components/free-blocks/hero.tsx"
+        },
+        {
+          "path": "blocks/ui.tsx",
+          "type": "registry:component",
+          "target": "@components/free-blocks/ui.tsx"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-fb-bg": "var(--fb-bg, var(--background))",
+          "color-fb-tint": "var(--fb-tint, color-mix(in oklab, var(--muted) 50%, var(--background)))",
+          "color-fb-fg": "var(--fb-fg, var(--foreground))",
+          "color-fb-muted": "var(--fb-muted, var(--muted-foreground))",
+          "color-fb-line": "var(--fb-line, var(--border))",
+          "color-fb-brand": "var(--fb-brand, var(--primary))",
+          "color-fb-brand-fg": "var(--fb-brand-fg, var(--primary-foreground))",
+          "color-fb-accent": "var(--fb-accent, var(--secondary))",
+          "color-fb-accent-fg": "var(--fb-accent-fg, var(--secondary-foreground))",
+          "color-fb-ring": "var(--fb-ring, var(--foreground))",
+          "font-fb-display": "var(--fb-font-display, var(--font-heading, var(--font-sans, inherit)))",
+          "radius-fb": "var(--fb-radius, calc(var(--radius, 0rem) * 0.8))"
+        }
+      },
+      "categories": [
+        "hero",
+        "marketing"
+      ],
+      "docs": "The words in it are samples. Pass your own as props before you publish."
+    },
+    {
+      "name": "features",
+      "type": "registry:block",
+      "title": "Features",
+      "description": "Short points in a ruled list. No icons to choose.",
+      "files": [
+        {
+          "path": "blocks/features.tsx",
+          "type": "registry:component",
+          "target": "@components/free-blocks/features.tsx"
+        },
+        {
+          "path": "blocks/ui.tsx",
+          "type": "registry:component",
+          "target": "@components/free-blocks/ui.tsx"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-fb-bg": "var(--fb-bg, var(--background))",
+          "color-fb-tint": "var(--fb-tint, color-mix(in oklab, var(--muted) 50%, var(--background)))",
+          "color-fb-fg": "var(--fb-fg, var(--foreground))",
+          "color-fb-muted": "var(--fb-muted, var(--muted-foreground))",
+          "color-fb-line": "var(--fb-line, var(--border))",
+          "color-fb-brand": "var(--fb-brand, var(--primary))",
+          "color-fb-brand-fg": "var(--fb-brand-fg, var(--primary-foreground))",
+          "color-fb-accent": "var(--fb-accent, var(--secondary))",
+          "color-fb-accent-fg": "var(--fb-accent-fg, var(--secondary-foreground))",
+          "color-fb-ring": "var(--fb-ring, var(--foreground))",
+          "font-fb-display": "var(--fb-font-display, var(--font-heading, var(--font-sans, inherit)))",
+          "radius-fb": "var(--fb-radius, calc(var(--radius, 0rem) * 0.8))"
+        }
+      },
+      "categories": [
+        "features",
+        "marketing"
+      ],
+      "docs": "The words in it are samples. Pass your own as props before you publish."
+    },
+    {
+      "name": "stats",
+      "type": "registry:block",
+      "title": "Stats",
+      "description": "Four numbers on a band of colour.",
+      "files": [
+        {
+          "path": "blocks/stats.tsx",
+          "type": "registry:component",
+          "target": "@components/free-blocks/stats.tsx"
+        },
+        {
+          "path": "blocks/ui.tsx",
+          "type": "registry:component",
+          "target": "@components/free-blocks/ui.tsx"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-fb-bg": "var(--fb-bg, var(--background))",
+          "color-fb-tint": "var(--fb-tint, color-mix(in oklab, var(--muted) 50%, var(--background)))",
+          "color-fb-fg": "var(--fb-fg, var(--foreground))",
+          "color-fb-muted": "var(--fb-muted, var(--muted-foreground))",
+          "color-fb-line": "var(--fb-line, var(--border))",
+          "color-fb-brand": "var(--fb-brand, var(--primary))",
+          "color-fb-brand-fg": "var(--fb-brand-fg, var(--primary-foreground))",
+          "color-fb-accent": "var(--fb-accent, var(--secondary))",
+          "color-fb-accent-fg": "var(--fb-accent-fg, var(--secondary-foreground))",
+          "color-fb-ring": "var(--fb-ring, var(--foreground))",
+          "font-fb-display": "var(--fb-font-display, var(--font-heading, var(--font-sans, inherit)))",
+          "radius-fb": "var(--fb-radius, calc(var(--radius, 0rem) * 0.8))"
+        }
+      },
+      "categories": [
+        "stats",
+        "marketing"
+      ],
+      "docs": "The words in it are samples. Pass your own as props before you publish."
+    },
+    {
+      "name": "pricing",
+      "type": "registry:block",
+      "title": "Pricing",
+      "description": "Plans by the month or the year, in any currency.",
+      "files": [
+        {
+          "path": "blocks/pricing.tsx",
+          "type": "registry:component",
+          "target": "@components/free-blocks/pricing.tsx"
+        },
+        {
+          "path": "blocks/ui.tsx",
+          "type": "registry:component",
+          "target": "@components/free-blocks/ui.tsx"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-fb-bg": "var(--fb-bg, var(--background))",
+          "color-fb-tint": "var(--fb-tint, color-mix(in oklab, var(--muted) 50%, var(--background)))",
+          "color-fb-fg": "var(--fb-fg, var(--foreground))",
+          "color-fb-muted": "var(--fb-muted, var(--muted-foreground))",
+          "color-fb-line": "var(--fb-line, var(--border))",
+          "color-fb-brand": "var(--fb-brand, var(--primary))",
+          "color-fb-brand-fg": "var(--fb-brand-fg, var(--primary-foreground))",
+          "color-fb-accent": "var(--fb-accent, var(--secondary))",
+          "color-fb-accent-fg": "var(--fb-accent-fg, var(--secondary-foreground))",
+          "color-fb-ring": "var(--fb-ring, var(--foreground))",
+          "font-fb-display": "var(--fb-font-display, var(--font-heading, var(--font-sans, inherit)))",
+          "radius-fb": "var(--fb-radius, calc(var(--radius, 0rem) * 0.8))"
+        }
+      },
+      "categories": [
+        "pricing",
+        "marketing"
+      ],
+      "docs": "The words in it are samples. Pass your own as props before you publish."
+    },
+    {
+      "name": "testimonials",
+      "type": "registry:block",
+      "title": "Testimonials",
+      "description": "One large quote, others beside it.",
+      "files": [
+        {
+          "path": "blocks/testimonials.tsx",
+          "type": "registry:component",
+          "target": "@components/free-blocks/testimonials.tsx"
+        },
+        {
+          "path": "blocks/ui.tsx",
+          "type": "registry:component",
+          "target": "@components/free-blocks/ui.tsx"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-fb-bg": "var(--fb-bg, var(--background))",
+          "color-fb-tint": "var(--fb-tint, color-mix(in oklab, var(--muted) 50%, var(--background)))",
+          "color-fb-fg": "var(--fb-fg, var(--foreground))",
+          "color-fb-muted": "var(--fb-muted, var(--muted-foreground))",
+          "color-fb-line": "var(--fb-line, var(--border))",
+          "color-fb-brand": "var(--fb-brand, var(--primary))",
+          "color-fb-brand-fg": "var(--fb-brand-fg, var(--primary-foreground))",
+          "color-fb-accent": "var(--fb-accent, var(--secondary))",
+          "color-fb-accent-fg": "var(--fb-accent-fg, var(--secondary-foreground))",
+          "color-fb-ring": "var(--fb-ring, var(--foreground))",
+          "font-fb-display": "var(--fb-font-display, var(--font-heading, var(--font-sans, inherit)))",
+          "radius-fb": "var(--fb-radius, calc(var(--radius, 0rem) * 0.8))"
+        }
+      },
+      "categories": [
+        "testimonials",
+        "marketing"
+      ],
+      "docs": "The words in it are samples. Pass your own as props before you publish."
+    },
+    {
+      "name": "faq",
+      "type": "registry:block",
+      "title": "Questions",
+      "description": "Questions and answers in native details elements. No JavaScript.",
+      "files": [
+        {
+          "path": "blocks/faq.tsx",
+          "type": "registry:component",
+          "target": "@components/free-blocks/faq.tsx"
+        },
+        {
+          "path": "blocks/ui.tsx",
+          "type": "registry:component",
+          "target": "@components/free-blocks/ui.tsx"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-fb-bg": "var(--fb-bg, var(--background))",
+          "color-fb-tint": "var(--fb-tint, color-mix(in oklab, var(--muted) 50%, var(--background)))",
+          "color-fb-fg": "var(--fb-fg, var(--foreground))",
+          "color-fb-muted": "var(--fb-muted, var(--muted-foreground))",
+          "color-fb-line": "var(--fb-line, var(--border))",
+          "color-fb-brand": "var(--fb-brand, var(--primary))",
+          "color-fb-brand-fg": "var(--fb-brand-fg, var(--primary-foreground))",
+          "color-fb-accent": "var(--fb-accent, var(--secondary))",
+          "color-fb-accent-fg": "var(--fb-accent-fg, var(--secondary-foreground))",
+          "color-fb-ring": "var(--fb-ring, var(--foreground))",
+          "font-fb-display": "var(--fb-font-display, var(--font-heading, var(--font-sans, inherit)))",
+          "radius-fb": "var(--fb-radius, calc(var(--radius, 0rem) * 0.8))"
+        }
+      },
+      "categories": [
+        "faq",
+        "marketing"
+      ],
+      "docs": "The words in it are samples. Pass your own as props before you publish."
+    },
+    {
+      "name": "cta",
+      "type": "registry:block",
+      "title": "Call to action",
+      "description": "The last word of a page, with two buttons.",
+      "files": [
+        {
+          "path": "blocks/cta.tsx",
+          "type": "registry:component",
+          "target": "@components/free-blocks/cta.tsx"
+        },
+        {
+          "path": "blocks/ui.tsx",
+          "type": "registry:component",
+          "target": "@components/free-blocks/ui.tsx"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-fb-bg": "var(--fb-bg, var(--background))",
+          "color-fb-tint": "var(--fb-tint, color-mix(in oklab, var(--muted) 50%, var(--background)))",
+          "color-fb-fg": "var(--fb-fg, var(--foreground))",
+          "color-fb-muted": "var(--fb-muted, var(--muted-foreground))",
+          "color-fb-line": "var(--fb-line, var(--border))",
+          "color-fb-brand": "var(--fb-brand, var(--primary))",
+          "color-fb-brand-fg": "var(--fb-brand-fg, var(--primary-foreground))",
+          "color-fb-accent": "var(--fb-accent, var(--secondary))",
+          "color-fb-accent-fg": "var(--fb-accent-fg, var(--secondary-foreground))",
+          "color-fb-ring": "var(--fb-ring, var(--foreground))",
+          "font-fb-display": "var(--fb-font-display, var(--font-heading, var(--font-sans, inherit)))",
+          "radius-fb": "var(--fb-radius, calc(var(--radius, 0rem) * 0.8))"
+        }
+      },
+      "categories": [
+        "cta",
+        "marketing"
+      ],
+      "docs": "The words in it are samples. Pass your own as props before you publish."
+    },
+    {
+      "name": "footer",
+      "type": "registry:block",
+      "title": "Footer",
+      "description": "Name, links and a legal line.",
+      "files": [
+        {
+          "path": "blocks/footer.tsx",
+          "type": "registry:component",
+          "target": "@components/free-blocks/footer.tsx"
+        },
+        {
+          "path": "blocks/ui.tsx",
+          "type": "registry:component",
+          "target": "@components/free-blocks/ui.tsx"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-fb-bg": "var(--fb-bg, var(--background))",
+          "color-fb-tint": "var(--fb-tint, color-mix(in oklab, var(--muted) 50%, var(--background)))",
+          "color-fb-fg": "var(--fb-fg, var(--foreground))",
+          "color-fb-muted": "var(--fb-muted, var(--muted-foreground))",
+          "color-fb-line": "var(--fb-line, var(--border))",
+          "color-fb-brand": "var(--fb-brand, var(--primary))",
+          "color-fb-brand-fg": "var(--fb-brand-fg, var(--primary-foreground))",
+          "color-fb-accent": "var(--fb-accent, var(--secondary))",
+          "color-fb-accent-fg": "var(--fb-accent-fg, var(--secondary-foreground))",
+          "color-fb-ring": "var(--fb-ring, var(--foreground))",
+          "font-fb-display": "var(--fb-font-display, var(--font-heading, var(--font-sans, inherit)))",
+          "radius-fb": "var(--fb-radius, calc(var(--radius, 0rem) * 0.8))"
+        }
+      },
+      "categories": [
+        "footer",
+        "marketing"
+      ],
+      "docs": "The words in it are samples. Pass your own as props before you publish."
+    },
+    {
+      "name": "all",
+      "type": "registry:block",
+      "title": "All eight blocks",
+      "description": "Hero, features, stats, pricing, testimonials, questions, call to action and footer.",
+      "files": [
+        {
+          "path": "blocks/hero.tsx",
+          "type": "registry:component",
+          "target": "@components/free-blocks/hero.tsx"
+        },
+        {
+          "path": "blocks/features.tsx",
+          "type": "registry:component",
+          "target": "@components/free-blocks/features.tsx"
+        },
+        {
+          "path": "blocks/stats.tsx",
+          "type": "registry:component",
+          "target": "@components/free-blocks/stats.tsx"
+        },
+        {
+          "path": "blocks/pricing.tsx",
+          "type": "registry:component",
+          "target": "@components/free-blocks/pricing.tsx"
+        },
+        {
+          "path": "blocks/testimonials.tsx",
+          "type": "registry:component",
+          "target": "@components/free-blocks/testimonials.tsx"
+        },
+        {
+          "path": "blocks/faq.tsx",
+          "type": "registry:component",
+          "target": "@components/free-blocks/faq.tsx"
+        },
+        {
+          "path": "blocks/cta.tsx",
+          "type": "registry:component",
+          "target": "@components/free-blocks/cta.tsx"
+        },
+        {
+          "path": "blocks/footer.tsx",
+          "type": "registry:component",
+          "target": "@components/free-blocks/footer.tsx"
+        },
+        {
+          "path": "blocks/ui.tsx",
+          "type": "registry:component",
+          "target": "@components/free-blocks/ui.tsx"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-fb-bg": "var(--fb-bg, var(--background))",
+          "color-fb-tint": "var(--fb-tint, color-mix(in oklab, var(--muted) 50%, var(--background)))",
+          "color-fb-fg": "var(--fb-fg, var(--foreground))",
+          "color-fb-muted": "var(--fb-muted, var(--muted-foreground))",
+          "color-fb-line": "var(--fb-line, var(--border))",
+          "color-fb-brand": "var(--fb-brand, var(--primary))",
+          "color-fb-brand-fg": "var(--fb-brand-fg, var(--primary-foreground))",
+          "color-fb-accent": "var(--fb-accent, var(--secondary))",
+          "color-fb-accent-fg": "var(--fb-accent-fg, var(--secondary-foreground))",
+          "color-fb-ring": "var(--fb-ring, var(--foreground))",
+          "font-fb-display": "var(--fb-font-display, var(--font-heading, var(--font-sans, inherit)))",
+          "radius-fb": "var(--fb-radius, calc(var(--radius, 0rem) * 0.8))"
+        }
+      },
+      "categories": [
+        "marketing"
+      ],
+      "docs": "The words in it are samples. Pass your own as props before you publish."
+    },
+    {
+      "name": "workshop-look",
+      "type": "registry:item",
+      "title": "The workshop look",
+      "description": "Optional. The teal and orange of the demo and the Besley heading font, for Free Blocks only.",
+      "dependencies": [
+        "@fontsource/besley"
+      ],
+      "css": {
+        "@import \"@fontsource/besley/700.css\"": {}
+      },
+      "cssVars": {
+        "light": {
+          "fb-font-display": "\"Besley\", Georgia, serif",
+          "fb-radius": "0rem",
+          "fb-bg": "#fcfdfc",
+          "fb-tint": "#edf3f2",
+          "fb-fg": "#12282c",
+          "fb-muted": "#4b6064",
+          "fb-line": "#c2cfce",
+          "fb-brand": "#0a5a63",
+          "fb-brand-fg": "#ffffff",
+          "fb-accent": "#ff9d5c",
+          "fb-accent-fg": "#12282c",
+          "fb-ring": "#0a5a63"
+        },
+        "dark": {
+          "fb-bg": "#0c181b",
+          "fb-tint": "#14262a",
+          "fb-fg": "#eef4f3",
+          "fb-muted": "#a5b8ba",
+          "fb-line": "#2f474c",
+          "fb-brand": "#7fd0d8",
+          "fb-brand-fg": "#0c181b",
+          "fb-ring": "#ff9d5c"
+        }
+      }
+    }
+  ]
+}
